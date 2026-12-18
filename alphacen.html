@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpha Centauri AB · orbital explorer</title>
+<link rel="stylesheet" href="assets/css/main.css">
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000;color:#fff}
+body{font-family:"Nunito",sans-serif;font-size:14px;line-height:1.45}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas.dragging{cursor:grabbing}
+.hud{position:fixed;z-index:2;inset:18px 20px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;pointer-events:none}
+.brand h1{margin:0;font-size:20px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(140px,auto));gap:8px 18px;text-align:right}
+.metric span{display:block;color:rgba(255,255,255,.6);font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.metric b{font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+    .hud{inset:12px;display:block}
+    .stats{margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;text-align:left}
+    .metric b{font-size:12px}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive Alpha Centauri orbital animation"></canvas>
+<section class="hud" aria-live="polite">
+    <header class="brand">
+        <h1>Alpha Centauri AB</h1>
+    </header>
+    <div class="stats">
+		<div class="metric"><span>Current epoch</span><b id="epoch">—</b></div>
+        <div class="metric"><span>AB separation</span><b id="sep">—</b></div>
+        <div class="metric"><span>Orbital period</span><b>79.9 years</b></div>
+        <div class="metric"><span>A ↔ B relative speed</span><b id="relSpeed">—</b></div>
+    </div>
+</section>
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+    }
+}
+</script>
+<script type="module" src="assets/js/alphacen-3d.js"></script>
+</body>
+</html>
